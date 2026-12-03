@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestão da empresa</title>
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#F3F5F8;--sf:#fff;--ink:#12203A;--mut:#566179;--ln:#D9DFE8;--on:#fff;--pos:#0E7A4F;--neg:#B3261E;--fc:#2457D6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1624;--sf:#172033;--ink:#E8ECF4;--mut:#9AA6BD;--ln:#2A3550;--on:#0F1624;--pos:#4CC38A;--neg:#FF8A80;--fc:#8FB0FF;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0F1624;--sf:#172033;--ink:#E8ECF4;--mut:#9AA6BD;--ln:#2A3550;--on:#0F1624;--pos:#4CC38A;--neg:#FF8A80;--fc:#8FB0FF;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums}
+header,main,nav{max-width:1040px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:22px;margin:0;font-weight:700}
+h2{font-size:16px;margin:0 0 12px}
+nav{display:flex;gap:4px;padding-top:0;padding-bottom:0;border-bottom:1px solid var(--ln);overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font:inherit;font-weight:600;padding:10px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:16px;margin-bottom:16px}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+input,select{font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;min-height:44px;width:100%}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.b{font:inherit;font-weight:600;background:var(--ink);color:var(--on);border:1px solid var(--ink);border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer}
+.g{background:none;color:var(--ink);border-color:var(--ln)}
+.x{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 8px;cursor:pointer;font:inherit}
+:focus-visible{outline:3px solid var(--fc);outline-offset:2px}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 8px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,.l{text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:600}
+tfoot td{font-weight:700}
+small{color:var(--mut)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.big{font-size:36px;font-weight:700;margin:0 0 8px}
+.bar{height:8px;background:var(--ln);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#st{font-size:13px;color:var(--mut)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Gestão da empresa</h1><div class="row" style="margin:0;align-items:end"><span id="st" role="status"></span><label>Mês de referência<input type="month" id="mes"></label></div></header>
+<nav aria-label="Seções"><button data-t="resumo" onclick="tab('resumo')">Resumo</button><button data-t="lancamentos" onclick="tab('lancamentos')">Lançamentos</button><button data-t="folha" onclick="tab('folha')">Folha de pagamento</button><button data-t="privacidade" onclick="tab('privacidade')">Dados e privacidade</button></nav>
+<main>
+<section id="resumo"><div id="rs"></div><button class="b g dl" hidden onclick="xb()">Baixar backup completo</button></section>
+<section id="lancamentos" hidden>
+<div class="card"><h2>Novo lançamento</h2><div class="fm">
+<label>Data<input type="date" id="idt"></label>
+<label>Tipo<select id="ity"><option value="e">Entrada</option><option value="s">Saída</option></select></label>
+<label>Situação<select id="ist"><option value="1">Pago</option><option value="0">Pendente</option></select></label>
+<label>Categoria<input id="ica" list="cats" placeholder="Ex.: Vendas"></label>
+<label>Descrição<input id="ide"></label>
+<label>Valor (R$)<input id="iva" inputmode="decimal" placeholder="0,00"></label>
+<button class="b" id="lb" onclick="addL()">Adicionar lançamento</button></div>
+<p id="le" class="neg" role="alert"></p>
+<datalist id="cats"><option>Vendas</option><option>Serviços</option><option>Aluguel</option><option>Fornecedores</option><option>Impostos</option><option>Utilidades</option><option>Marketing</option><option>Outros</option></datalist></div>
+<div class="card"><div class="row"><h2 style="margin:0">Lançamentos do mês</h2><button class="b g dl" hidden onclick="xl()">Exportar CSV</button></div><div id="lt"></div></div>
+</section>
+<section id="folha" hidden>
+<div class="card"><h2>Novo funcionário</h2><div class="fm">
+<label>Nome<input id="fn"></label>
+<label>Cargo<input id="fc"></label>
+<label>Salário bruto (R$)<input id="fs" inputmode="decimal"></label>
+<label>Adicionais fixos (R$)<input id="fa" inputmode="decimal" placeholder="0,00"></label>
+<label>Dependentes (IR)<input id="fp" type="number" min="0" step="1" value="0"></label>
+<label>Admissão<input type="date" id="fad"></label>
+<label>Desligamento<input type="date" id="fde"></label>
+<button class="b" id="fb" onclick="addF()">Adicionar funcionário</button></div>
+<p id="fe" class="neg" role="alert"></p></div>
+<div class="card"><div class="row"><h2 style="margin:0">Folha mensal</h2><button class="b g dl" hidden onclick="xf()">Exportar CSV</button></div><div id="ft"></div>
+<p><small>Cálculo mensal: salário proporcional por mês comercial de 30 dias (admissão e desligamento), horas extras sobre salário ÷ 220 com reflexo no DSR dos domingos, faltas a 1/30 por dia, INSS e IRRF de 2026. Não inclui feriados, VT, VR, pensão, adiantamentos, 13º e férias efetivos nem rescisão. É uma estimativa: confirme com seu contador.</small></p></div>
+<div class="card"><h2>Encargos do empregador</h2><div class="fm">
+<label>Outros encargos patronais (%)<input id="ce" inputmode="decimal"></label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cp" style="width:24px;min-height:24px">Provisionar 13º e férias (+19,44%)</label></div>
+<p><small>O FGTS de 8% já entra no custo. Simples Nacional: deixe 0. Outros regimes: consulte seu contador.</small></p></div>
+</section>
+<section id="privacidade" hidden>
+<div class="card"><h2>Aviso de privacidade (modelo)</h2><div class="fm">
+<label>Controlador (razão social)<input id="ctl"></label>
+<label>Contato de privacidade ou encarregado<input id="dpo"></label></div>
+<p><small>Dados tratados: nome, cargo, salário, adicionais, número de dependentes, datas de admissão e desligamento, horas extras e faltas. Não são coletados CPF, endereço, dados bancários nem dados sensíveis (saúde, sindicato, religião etc.); não digite esse tipo de informação em cargo, categoria ou descrição. Finalidade: calcular a folha e gerir as finanças da empresa. Base legal sugerida: execução do contrato de trabalho e cumprimento de obrigação legal (LGPD, art. 7º, II e V); confirme com seu jurídico. Direitos do titular (art. 18): acesso e portabilidade pelos botões abaixo, correção em Editar e eliminação em Excluir. <span id="loc"></span> Em caso de incidente com dados pessoais, o controlador deve comunicar a ANPD e os titulares em até 3 dias úteis.</small></p></div>
+<div class="card"><h2>Direitos dos titulares e retenção</h2>
+<div class="fm"><label>Funcionário<select id="tit"></select></label><button class="b g dl" hidden onclick="xt()">Exportar dados do funcionário</button></div>
+<div class="fm" style="margin-top:12px"><label>Reter dados de desligados por (anos)<input id="ret" type="number" min="1" step="1" value="5"></label><button class="b g" onclick="arm(this,purge)">Excluir dados vencidos</button></div>
+<p id="vn"></p><p><small>Ajuste o prazo com seu contador ou jurídico: alguns documentos trabalhistas, previdenciários e fiscais precisam ser guardados por prazos legais.</small></p>
+<div class="fm" style="margin:12px 0"><label>Restaurar backup (JSON)<input type="file" id="rbf" accept=".json,application/json" onchange="rbk(this)"></label></div><div id="rbr"></div><button class="b g" onclick="arm(this,wipe)">Apagar todos os dados</button></div>
+<div class="card"><h2>Histórico do Excel (opcional)</h2>
+<p>Nada aqui é obrigatório. Para trazer seu histórico, salve a planilha como CSV com as colunas Data, Tipo (Entrada ou Saída), Categoria, Descrição, Valor e Situação (Pago ou Pendente). O arquivo é lido no seu navegador e nada é importado sem a sua confirmação.</p>
+<div class="fm"><label>Arquivo CSV<input type="file" id="imf" accept=".csv,text/csv" onchange="readCsv(this)"></label><button class="b g dl" hidden onclick="xa()">Exportar todo o histórico</button></div><div id="imr"></div></div>
+<div class="card"><h2>Registro de atividades</h2><div id="lgs"></div></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),R=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),pc=n=>n==null?'—':n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const N=s=>{s=String(s).replace(/[^\d.,-]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0};
+const r2=n=>Math.round(n*100)/100,uid=()=>Math.random().toString(36).slice(2,10),st=t=>{$('#st').textContent=t},n2=v=>v.toFixed(2).replace('.',',');
+let S={lanc:[],func:[],cfg:{enc:0,prov:true},vr:{},log:[]},ref=null,tm=0,edL=null,edF=null;
+try{const x=JSON.parse(localStorage.getItem('gestao-v1'));if(x&&x.lanc){S=x;S.func=S.func||[];S.cfg=S.cfg||{enc:0,prov:true}}}catch(e){}
+const FX=[[1621,.075],[2902.84,.09],[4354.27,.12],[8475.55,.14]],IR=[[2428.8,0,0],[2826.65,.075,182.16],[3751.05,.15,394.16],[4664.68,.225,675.49],[1e12,.275,908.73]];
+function inss(b){let t=0,p=0;for(const[l,a]of FX){if(b>p)t+=(Math.min(b,l)-p)*a;p=l}return r2(t)}
+function irrf(b,d){const base=Math.max(0,b-Math.max(inss(b)+d*189.59,607.2)),[,a,q]=IR.find(x=>base<=x[0]),imp=Math.max(0,base*a-q),red=b<=5000?imp:b<=7350?Math.max(0,978.62-.133145*b):0;return r2(Math.max(0,imp-red))}
+function dias(f,m){const[y,mo]=m.split('-').map(Number),ld=new Date(y,mo,0).getDate(),A=f.ad?f.ad.slice(0,7):'',D=f.de?f.de.slice(0,7):'';if(A>m||(D&&D<m))return 0;let a=1,b=30;if(A==m)a=Math.min(+f.ad.slice(8,10),30);if(D==m){const x=+f.de.slice(8,10);b=x>=ld?30:Math.min(x,30)}return Math.max(0,b-a+1)}
+function domdu(m){const[y,mo]=m.split('-').map(Number),n=new Date(y,mo,0).getDate();let s=0;for(let i=1;i<=n;i++)if(new Date(y,mo-1,i).getDay()==0)s++;return[n-s,s]}
+function calc(f,m){const d=dias(f,m),v=(S.vr||{})[m+'|'+f.id]||{},base=f.sal+(f.add||0),he=r2(base/220*(1.5*(+v.h5||0)+2*(+v.h1||0))),[du,dom]=domdu(m),dsr=r2(he/du*dom),fl=r2(base/30*(+v.fa||0)),b=Math.max(0,r2(base*d/30+he+dsr-fl)),i=inss(b),ir=irrf(b,f.dep),c=S.cfg||{};return{d,he,dsr,fl,b,i,ir,fg:r2(b*.08),liq:r2(b-i-ir),custo:r2(b*(1.08+(c.enc||0)/100)*(c.prov?1.1944:1))}}
+function tot(){const m=$('#mes').value;let e=0,s=0,pe=0,ps=0;const cat={};
+for(const l of S.lanc)if(String(l.d).startsWith(m)){const v=+l.v||0;if(l.p=='0'){if(l.t=='e')pe+=v;else ps+=v}if(l.t=='e')e+=v;else{s+=v;cat[l.c]=(cat[l.c]||0)+v}}
+const rows=S.func.map(f=>({f,...calc(f,m)})).filter(r=>r.d>0),sum=k=>r2(rows.reduce((a,r)=>a+r[k],0));
+return{e:r2(e),s:r2(s),pe:r2(pe),ps:r2(ps),cat,rows,sum,fo:sum('custo'),liq:sum('liq'),res:r2(e-s-sum('custo'))}}
+function render(){const T=tot(),m=$('#mes').value,[y,mo]=m.split('-'),nome=new Date(y,mo-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+const lucro=T.res>0?T.res/T.e*100:0,perda=T.res<0?(T.e>0?-T.res/T.e*100:null):0,cats=Object.entries(T.cat).sort((a,b)=>b[1]-a[1]);
+$('#rs').innerHTML=(S.lanc.length||S.func.length?'':'<div class="card"><h2>Comece por aqui</h2><p>Registre entradas e saídas e cadastre os funcionários. O resultado e a folha são calculados sozinhos.</p><button class="b" onclick="tab(\'lancamentos\')">Adicionar lançamento</button> <button class="b g" onclick="demo()">Carregar exemplo</button></div>')+
+`<div class="card"><small>Resultado de ${E(nome)}</small><p class="big ${T.res<0?'neg':'pos'}">${R(T.res)}</p><table><tbody>
+<tr><td>Entradas</td><td class="pos">+ ${R(T.e)}</td></tr>
+<tr><td>Saídas (despesas)</td><td>− ${R(T.s)}</td></tr>
+<tr><td>Folha de pagamento (custo total)</td><td>− ${R(T.fo)}</td></tr>
+<tr><td>Taxa de lucro</td><td class="pos">${pc(lucro)}</td></tr>
+<tr><td>Taxa de perda</td><td class="neg">${pc(perda)}</td></tr>
+<tr><td>Líquido a pagar aos funcionários</td><td>${R(T.liq)}</td></tr>
+<tr><td>A receber (lançamentos pendentes)</td><td>${R(T.pe)}</td></tr>
+<tr><td>A pagar (lançamentos pendentes)</td><td>${R(T.ps)}</td></tr></tbody></table></div>
+<div class="card"><h2>Saídas por categoria</h2>${cats.length?cats.map(([c,v])=>`<div style="margin-bottom:12px"><div class="row" style="margin:0 0 4px"><span>${E(c)}</span><span>${R(v)} (${pc(v/T.s*100)})</span></div><div class="bar"><i style="width:${v/T.s*100}%"></i></div></div>`).join(''):'<p>Nenhuma saída registrada neste mês.</p>'}</div>`;
+const L=S.lanc.filter(l=>String(l.d).startsWith(m)).sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+$('#lt').innerHTML=L.length?`<div class="sc"><table><thead><tr><th>Data</th><th class="l">Descrição</th><th class="l">Categoria</th><th>Valor</th><th></th></tr></thead><tbody>${L.map(l=>`<tr><td>${E(l.d).split('-').reverse().join('/')}</td><td class="l">${E(l.desc)}${l.p=='0'?' <small>(pendente)</small>':''}</td><td class="l">${E(l.c)}</td><td class="${l.t=='e'?'pos':'neg'}">${l.t=='e'?'+':'−'} ${R(l.v)}</td><td><button class="x" data-a="el" data-id="${E(l.id)}">Editar</button><button class="x" data-a="del" data-k="lanc" data-id="${E(l.id)}">Excluir</button></td></tr>`).join('')}</tbody></table></div>`:'<p>Nenhum lançamento neste mês. Use o formulário acima para registrar o primeiro.</p>';
+$('#ft').innerHTML=T.rows.length?`<div class="sc"><table><thead><tr><th>Funcionário</th><th>H.E. 50% (h)</th><th>H.E. 100% (h)</th><th>Faltas (dias)</th><th>Dias</th><th>Bruto</th><th>INSS</th><th>IRRF</th><th>Líquido</th><th>FGTS</th><th>Custo total</th><th></th></tr></thead><tbody>${T.rows.map(r=>`<tr><td>${E(r.f.nome)}<br><small>${E(r.f.cargo)}</small></td>${[['h5','Horas extras 50%'],['h1','Horas extras 100%'],['fa','Faltas em dias']].map(([k,n])=>`<td><input class="vi" type="number" min="0" step="0.5" style="width:76px;min-height:36px" aria-label="${n} de ${E(r.f.nome)}" data-id="${E(r.f.id)}" data-f="${k}" value="${+((S.vr||{})[m+'|'+r.f.id]||{})[k]||''}"></td>`).join('')}<td>${r.d}</td><td>${R(r.b)}</td><td>${R(r.i)}</td><td>${R(r.ir)}</td><td><b>${R(r.liq)}</b></td><td>${R(r.fg)}</td><td>${R(r.custo)}</td><td><button class="x" data-a="ef" data-id="${E(r.f.id)}">Editar</button><button class="x" data-a="del" data-k="func" data-id="${E(r.f.id)}">Excluir</button></td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td>${['b','i','ir','liq','fg','custo'].map(k=>`<td>${R(T.sum(k))}</td>`).join('')}<td></td></tr></tfoot></table></div>`:'<p>Nenhum funcionário cadastrado. Use o formulário acima para começar.</p>';
+{const sv=$('#tit').value;$('#tit').innerHTML=S.func.map(f=>`<option value="${E(f.id)}">${E(f.nome)}</option>`).join('');if(sv)$('#tit').value=sv;
+const nv=ven().length;$('#vn').textContent=nv?`${nv} funcionário(s) com retenção vencida.`:'Nenhum funcionário com retenção vencida.';
+$('#lgs').innerHTML=(S.log||[]).length?`<div class="sc"><table><tbody>${S.log.slice(-10).reverse().map(x=>`<tr><td>${E(new Date(x.t).toLocaleString('pt-BR'))}</td><td class="l">${E(x.a)}</td></tr>`).join('')}</tbody></table></div>`:'<p>Nenhuma atividade registrada.</p>';
+$('#ctl').value=S.cfg.ctl||'';$('#dpo').value=S.cfg.dpo||''}
+$('#ce').value=String(S.cfg.enc||0).replace('.',',');$('#cp').checked=!!S.cfg.prov}
+function save(){if(!ref){try{localStorage.setItem('gestao-v1',JSON.stringify(S))}catch(e){}return}clearTimeout(tm);st('Salvando…');tm=setTimeout(()=>{tm=0;ref.set(S).then(()=>st('Salvo na nuvem')).catch(()=>st('Não foi possível salvar na nuvem'))},500)}
+function tab(t){for(const s of['resumo','lancamentos','folha','privacidade'])$('#'+s).hidden=s!=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t==t?'page':'false'));try{if(location.hash!='#'+t)location.hash=t}catch(e){}}
+function setDate(){const m=$('#mes').value,t=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('#idt').value=t.startsWith(m)?t:m+'-01'}
+function addL(){const v=N($('#iva').value),desc=$('#ide').value.trim(),d=$('#idt').value;
+if(!desc||v<=0||!d)return $('#le').textContent='Informe data, descrição e um valor maior que zero.';
+$('#le').textContent='';const o={id:edL||uid(),d,t:$('#ity').value,c:$('#ica').value.trim()||'Geral',desc,v:r2(v),p:$('#ist').value};
+S.lanc=S.lanc.filter(x=>x.id!=edL);S.lanc.push(o);edL=null;$('#ide').value=$('#iva').value='';$('#lb').textContent='Adicionar lançamento';save();render()}
+function editL(id){const l=S.lanc.find(x=>x.id==id);if(!l)return;edL=id;$('#idt').value=l.d;$('#ity').value=l.t;$('#ist').value=l.p??'1';$('#ica').value=l.c;$('#ide').value=l.desc;$('#iva').value=String(l.v).replace('.',',');$('#lb').textContent='Salvar alterações';$('#ide').focus()}
+function addF(){const nome=$('#fn').value.trim(),sal=N($('#fs').value);
+if(!nome||sal<=0)return $('#fe').textContent='Informe o nome e um salário bruto maior que zero.';
+$('#fe').textContent='';const o={id:edF||uid(),nome,cargo:$('#fc').value.trim(),sal:r2(sal),add:r2(N($('#fa').value)),dep:Math.max(0,parseInt($('#fp').value)||0),ad:$('#fad').value,de:$('#fde').value};
+S.func=S.func.filter(x=>x.id!=edF);S.func.push(o);edF=null;['fn','fc','fs','fa','fad','fde'].forEach(i=>$('#'+i).value='');$('#fp').value=0;$('#fb').textContent='Adicionar funcionário';save();render()}
+function editF(id){const f=S.func.find(x=>x.id==id);if(!f)return;edF=id;$('#fn').value=f.nome;$('#fc').value=f.cargo;$('#fs').value=String(f.sal).replace('.',',');$('#fa').value=String(f.add).replace('.',',');$('#fp').value=f.dep;$('#fad').value=f.ad||'';$('#fde').value=f.de||'';$('#fb').textContent='Salvar alterações';$('#fn').focus()}
+function del(k,id,b){if(b.dataset.arm){S[k]=S[k].filter(x=>x.id!=id);if(k=='func')for(const q in S.vr||{})if(q.endsWith('|'+id))delete S.vr[q];lg(k=='func'?'Excluiu um funcionário':'Excluiu um lançamento');save();render()}else{b.dataset.arm=1;b.textContent='Confirmar exclusão';setTimeout(()=>{b.dataset.arm='';b.textContent='Excluir'},3500)}}
+function demo(){const m=$('#mes').value;
+S.lanc.push(...[['01','e','Vendas','Vendas da primeira quinzena',38500],['15','e','Vendas','Vendas da segunda quinzena',41200],['20','e','Serviços','Contrato de manutenção',6800],['05','s','Aluguel','Aluguel do galpão',7500],['08','s','Fornecedores','Compra de mercadorias',21400],['10','s','Impostos','DAS do Simples Nacional',4300],['12','s','Utilidades','Energia, água e internet',1850],['18','s','Marketing','Anúncios online',2200]].map(([d,t,c,desc,v])=>({id:uid(),d:m+'-'+d,t,c,desc,v})));
+S.func.push(...[['Ana Souza','Gerente',4800,0,1],['Carlos Lima','Vendedor',2400,600,0],['Marina Alves','Auxiliar administrativa',1900,0,2]].map(([nome,cargo,sal,add,dep])=>({id:uid(),nome,cargo,sal,add,dep})));save();render()}
+async function saveF(n,data){const c=window.claude;if(c){const d=await c.use('downloads');if(!d)return;try{await d.save({filename:n,data})}catch(e){st('Não foi possível baixar o arquivo')}return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
+async function csv(nome,rows){const q=c=>{c=String(c);if(/^[=+@-]/.test(c))c="'"+c;return'"'+c.replace(/"/g,'""')+'"'};saveF(nome,'\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'))}
+function xl(){const m=$('#mes').value;csv(`lancamentos-${m}.csv`,[['Data','Tipo','Categoria','Descrição','Valor','Situação'],...S.lanc.filter(l=>String(l.d).startsWith(m)).sort((a,b)=>String(a.d).localeCompare(String(b.d))).map(l=>[l.d,l.t=='e'?'Entrada':'Saída',l.c,l.desc,n2(+l.v||0),l.p=='0'?'Pendente':'Pago'])])}
+function xf(){lg('Exportou a folha');save();csv('folha.csv',[['Funcionário','Cargo','Bruto','INSS','IRRF','Líquido','FGTS','Custo total'],...tot().rows.map(r=>[r.f.nome,r.f.cargo,...['b','i','ir','liq','fg','custo'].map(k=>n2(r[k]))])])}
+async function xb(){lg('Baixou o backup completo');save();saveF('backup-gestao.json',JSON.stringify(S,null,1))}
+function loc(c){$('#loc').textContent=c?'Por padrão, só o dono e os editores da página leem e alteram os dados; compartilhe apenas com quem precisa. Os dados ficam nos servidores da plataforma que hospeda a página (Claude, da Anthropic), possivelmente fora do Brasil.':'Os dados ficam apenas neste navegador, no seu computador, e não são enviados a nenhum servidor. Faça backup com frequência, guarde os arquivos de backup em local protegido e proteja o acesso ao computador.'}
+function rbk(inp){const f=inp.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const x=JSON.parse(fr.result);if(!x||!Array.isArray(x.lanc)||!Array.isArray(x.func||[]))throw 0;$('#rbr').innerHTML='<p>Backup com '+x.lanc.length+' lançamentos e '+(x.func||[]).length+' funcionários. Restaurar substitui os dados atuais.</p><button class="b" id="rbb">Restaurar backup</button>';$('#rbb').onclick=()=>{S=x;S.func=S.func||[];S.cfg=S.cfg||{enc:0,prov:true};S.vr=S.vr||{};S.log=S.log||[];lg('Restaurou um backup');inp.value='';$('#rbr').innerHTML='<p class="pos">Backup restaurado.</p>';save();render()}}catch(e){$('#rbr').innerHTML='<p class="neg">Arquivo inválido. Use um backup gerado por este sistema.</p>'}};fr.readAsText(f)}
+function lg(a){S.log=[...(S.log||[]),{t:new Date().toISOString(),a}].slice(-100)}
+function arm(b,fn){if(b.dataset.arm){b.dataset.arm='';b.textContent=b.dataset.t0;fn()}else{b.dataset.arm=1;b.dataset.t0=b.textContent;b.textContent='Confirmar';setTimeout(()=>{if(b.dataset.arm){b.dataset.arm='';b.textContent=b.dataset.t0}},3500)}}
+function ven(){const l=new Date();l.setFullYear(l.getFullYear()-(+$('#ret').value||5));const L=l.toISOString().slice(0,10);return S.func.filter(f=>f.de&&f.de<L)}
+function purge(){const v=ven().map(f=>f.id);S.func=S.func.filter(f=>!v.includes(f.id));for(const q in S.vr||{})if(v.some(i=>q.endsWith('|'+i)))delete S.vr[q];lg('Excluiu '+v.length+' funcionário(s) com retenção vencida');save();render()}
+function wipe(){S={lanc:[],func:[],cfg:{enc:0,prov:true},vr:{},log:[]};lg('Apagou todos os dados');try{localStorage.removeItem('gestao-v1')}catch(e){}save();render()}
+function xa(){lg('Exportou todo o histórico de lançamentos');save();csv('historico-lancamentos.csv',[['Data','Tipo','Categoria','Descrição','Valor','Situação'],...[...S.lanc].sort((a,b)=>String(a.d).localeCompare(String(b.d))).map(l=>[l.d,l.t=='e'?'Entrada':'Saída',l.c,l.desc,n2(+l.v||0),l.p=='0'?'Pendente':'Pago'])])}
+function xt(){const f=S.func.find(x=>x.id==$('#tit').value);if(!f)return;lg('Exportou os dados de um titular');save();csv('dados-do-titular.csv',[['Campo','Valor'],['Nome',f.nome],['Cargo',f.cargo],['Salário bruto',n2(f.sal)],['Adicionais fixos',n2(f.add||0)],['Dependentes',f.dep],['Admissão',f.ad||''],['Desligamento',f.de||''],...Object.entries(S.vr||{}).filter(([k])=>k.endsWith('|'+f.id)).map(([k,v])=>['Variáveis de '+k.split('|')[0],'H.E. 50%: '+(v.h5||0)+' h; H.E. 100%: '+(v.h1||0)+' h; faltas: '+(v.fa||0)])])}
+let imp=[];
+function parse(t){const l1=t.split('\n')[0],sep=(l1.match(/;/g)||[]).length>=(l1.match(/,/g)||[]).length?';':',',o=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==sep){r.push(c);c=''}else if(h=='\n'||h=='\r'){if(h=='\r'&&t[i+1]=='\n')i++;r.push(c);c='';if(r.some(x=>x.trim()))o.push(r);r=[]}else c+=h}r.push(c);if(r.some(x=>x.trim()))o.push(r);return o}
+function readCsv(inp,enc){const f=inp.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const t=String(fr.result).replace(/^\ufeff/,'');if(!enc&&t.includes('\ufffd'))return readCsv(inp,'windows-1252');const seen=new Set(S.lanc.map(l=>l.d+l.t+l.desc+l.v));let bad=0;imp=[];for(const r of parse(t).slice(1)){const[d0,t0,c0,x0,v0,s0]=r.map(x=>(x||'').trim()),m=(d0||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/),d=m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):d0,v=Math.abs(N(v0)),ty=/^[er]/i.test(t0||'')?'e':'s',k=d+ty+x0+r2(v);if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'')||!x0||v<=0||seen.has(k)){bad++;continue}seen.add(k);imp.push({id:uid(),d,t:ty,c:c0||'Geral',desc:x0,v:r2(v),p:/^(pend|n|0)/i.test(s0||'')?'0':'1'})}$('#imr').innerHTML=imp.length?`<p>${imp.length} lançamento(s) prontos para importar; ${bad} linha(s) ignoradas (inválidas ou repetidas).</p><button class="b" onclick="doImp()">Importar ${imp.length} lançamentos</button>`:'<p class="neg">Nenhum lançamento válido encontrado. Use as colunas Data, Tipo, Categoria, Descrição, Valor e Situação.</p>'};fr.readAsText(f,enc||'utf-8')}
+function doImp(){if(JSON.stringify({...S,lanc:[...S.lanc,...imp]}).length>240000){$('#imr').innerHTML='<p class="neg">O histórico ultrapassa o limite de armazenamento (cerca de 2.000 lançamentos). Importe por períodos menores.</p>';return}S.lanc.push(...imp);lg('Importou '+imp.length+' lançamentos de CSV');imp=[];$('#imr').innerHTML='<p class="pos">Importação concluída.</p>';$('#imf').value='';save();render()}
+function rr(){const a=document.activeElement,k=a&&a.dataset&&a.dataset.f?a.dataset.id+'|'+a.dataset.f:null;render();if(k){const n=[...document.querySelectorAll('.vi')].find(i=>i.dataset.id+'|'+i.dataset.f==k);if(n)n.focus()}}
+document.addEventListener('change',e=>{const i=e.target.closest('.vi');if(!i)return;const k=$('#mes').value+'|'+i.dataset.id;S.vr=S.vr||{};S.vr[k]={...S.vr[k],[i.dataset.f]:Math.max(0,+i.value||0)};save();setTimeout(rr,0)});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const{a,k,id}=b.dataset;if(a=='del')del(k,id,b);else if(a=='el')editL(id);else if(a=='ef')editF(id)});
+$('#ce').onchange=()=>{S.cfg.enc=N($('#ce').value);save();render()};$('#ctl').onchange=()=>{S.cfg.ctl=$('#ctl').value.trim();save()};$('#dpo').onchange=()=>{S.cfg.dpo=$('#dpo').value.trim();save()};$('#ret').onchange=()=>render();$('#cp').onchange=()=>{S.cfg.prov=$('#cp').checked;save();render()};
+const cur=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,7);
+$('#mes').value=cur;$('#mes').onchange=()=>{if(!$('#mes').value)$('#mes').value=cur;setDate();render()};
+setDate();render();tab({'#folha':'folha','#lancamentos':'lancamentos'}[location.hash]||'resumo');
+loc(0);(async()=>{const c=window.claude;if(!c){st('Dados salvos só neste navegador');document.querySelectorAll('.dl').forEach(b=>b.hidden=false);return}
+try{if(await c.use('downloads'))document.querySelectorAll('.dl').forEach(b=>b.hidden=false)}catch(e){}
+try{const db=await c.use('db');if(!db){st('Dados salvos só neste navegador');return}loc(1);
+ref=db.doc('empresa/dados');const to=setTimeout(()=>st('Sem resposta do armazenamento; os dados podem estar desatualizados'),1e4);
+ref.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(to);if(s.metadata.hasPendingWrites||tm)return;const d=s.exists&&s.data();
+if(d&&d.lanc){try{localStorage.removeItem('gestao-v1')}catch(e){}S=JSON.parse(JSON.stringify(d));S.func=S.func||[];S.cfg=S.cfg||{enc:0,prov:true};render();st('Salvo na nuvem')}else if(!s.metadata.fromCache&&(S.lanc.length||S.func.length))save()},
+()=>{clearTimeout(to);st('Armazenamento indisponível; dados salvos só neste navegador')})}catch(e){}})();
+</script>
+</body>
+</html>
