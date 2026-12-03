@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Gestão da empresa</title>
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <h1>Gestão da empresa</h1>
+        <div class="row" style="margin:0;align-items:end"><span id="st" role="status"></span><label>Mês de
+                referência<input type="month" id="mes"></label></div>
+    </header>
+    <nav aria-label="Seções"><button data-t="resumo" onclick="tab('resumo')">Resumo</button><button data-t="lancamentos"
+            onclick="tab('lancamentos')">Lançamentos</button><button data-t="folha" onclick="tab('folha')">Folha de
+            pagamento</button><button data-t="privacidade" onclick="tab('privacidade')">Dados e privacidade</button>
+    </nav>
+    <main>
+        <section id="resumo">
+            <div id="rs"></div><button class="b g dl" hidden onclick="xb()">Baixar backup completo</button>
+        </section>
+        <section id="lancamentos" hidden>
+            <div class="card">
+                <h2>Novo lançamento</h2>
+                <div class="fm">
+                    <label>Data<input type="date" id="idt"></label>
+                    <label>Tipo<select id="ity">
+                            <option value="e">Entrada</option>
+                            <option value="s">Saída</option>
+                        </select></label>
+                    <label>Situação<select id="ist">
+                            <option value="1">Pago</option>
+                            <option value="0">Pendente</option>
+                        </select></label>
+                    <label>Categoria<input id="ica" list="cats" placeholder="Ex.: Vendas"></label>
+                    <label>Descrição<input id="ide"></label>
+                    <label>Valor (R$)<input id="iva" inputmode="decimal" placeholder="0,00"></label>
+                    <button class="b" id="lb" onclick="addL()">Adicionar lançamento</button>
+                </div>
+                <p id="le" class="neg" role="alert"></p>
+                <datalist id="cats">
+                    <option>Vendas</option>
+                    <option>Serviços</option>
+                    <option>Aluguel</option>
+                    <option>Fornecedores</option>
+                    <option>Impostos</option>
+                    <option>Utilidades</option>
+                    <option>Marketing</option>
+                    <option>Outros</option>
+                </datalist>
+            </div>
+            <div class="card">
+                <div class="row">
+                    <h2 style="margin:0">Lançamentos do mês</h2><button class="b g dl" hidden onclick="xl()">Exportar
+                        CSV</button>
+                </div>
+                <div id="lt"></div>
+            </div>
+        </section>
+        <section id="folha" hidden>
+            <div class="card">
+                <h2>Novo funcionário</h2>
+                <div class="fm">
+                    <label>Nome<input id="fn"></label>
+                    <label>Cargo<input id="fc"></label>
+                    <label>Salário bruto (R$)<input id="fs" inputmode="decimal"></label>
+                    <label>Adicionais fixos (R$)<input id="fa" inputmode="decimal" placeholder="0,00"></label>
+                    <label>Dependentes (IR)<input id="fp" type="number" min="0" step="1" value="0"></label>
+                    <label>Admissão<input type="date" id="fad"></label>
+                    <label>Desligamento<input type="date" id="fde"></label>
+                    <button class="b" id="fb" onclick="addF()">Adicionar funcionário</button>
+                </div>
+                <p id="fe" class="neg" role="alert"></p>
+            </div>
+            <div class="card">
+                <div class="row">
+                    <h2 style="margin:0">Folha mensal</h2><button class="b g dl" hidden onclick="xf()">Exportar
+                        CSV</button>
+                </div>
+                <div id="ft"></div>
+                <p><small>Cálculo mensal: salário proporcional por mês comercial de 30 dias (admissão e desligamento),
+                        horas extras sobre salário ÷ 220 com reflexo no DSR dos domingos, faltas a 1/30 por dia, INSS e
+                        IRRF de 2026. Não inclui feriados, VT, VR, pensão, adiantamentos, 13º e férias efetivos nem
+                        rescisão. É uma estimativa: confirme com seu contador.</small></p>
+            </div>
+            <div class="card">
+                <h2>Encargos do empregador</h2>
+                <div class="fm">
+                    <label>Outros encargos patronais (%)<input id="ce" inputmode="decimal"></label>
+                    <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cp"
+                            style="width:24px;min-height:24px">Provisionar 13º e férias (+19,44%)</label>
+                </div>
+                <p><small>O FGTS de 8% já entra no custo. Simples Nacional: deixe 0. Outros regimes: consulte seu
+                        contador.</small></p>
+            </div>
+        </section>
+        <section id="privacidade" hidden>
+            <div class="card">
+                <h2>Aviso de privacidade (modelo)</h2>
+                <div class="fm">
+                    <label>Controlador (razão social)<input id="ctl"></label>
+                    <label>Contato de privacidade ou encarregado<input id="dpo"></label>
+                </div>
+                <p><small>Dados tratados: nome, cargo, salário, adicionais, número de dependentes, datas de admissão e
+                        desligamento, horas extras e faltas. Não são coletados CPF, endereço, dados bancários nem dados
+                        sensíveis (saúde, sindicato, religião etc.); não digite esse tipo de informação em cargo,
+                        categoria ou descrição. Finalidade: calcular a folha e gerir as finanças da empresa. Base legal
+                        sugerida: execução do contrato de trabalho e cumprimento de obrigação legal (LGPD, art. 7º, II e
+                        V); confirme com seu jurídico. Direitos do titular (art. 18): acesso e portabilidade pelos
+                        botões abaixo, correção em Editar e eliminação em Excluir. <span id="loc"></span> Em caso de
+                        incidente com dados pessoais, o controlador deve comunicar a ANPD e os titulares em até 3 dias
+                        úteis.</small></p>
+            </div>
+            <div class="card">
+                <h2>Direitos dos titulares e retenção</h2>
+                <div class="fm"><label>Funcionário<select id="tit"></select></label><button class="b g dl" hidden
+                        onclick="xt()">Exportar dados do funcionário</button></div>
+                <div class="fm" style="margin-top:12px"><label>Reter dados de desligados por (anos)<input id="ret"
+                            type="number" min="1" step="1" value="5"></label><button class="b g"
+                        onclick="arm(this,purge)">Excluir dados vencidos</button></div>
+                <p id="vn"></p>
+                <p><small>Ajuste o prazo com seu contador ou jurídico: alguns documentos trabalhistas, previdenciários e
+                        fiscais precisam ser guardados por prazos legais.</small></p>
+                <div class="fm" style="margin:12px 0"><label>Restaurar backup (JSON)<input type="file" id="rbf"
+                            accept=".json,application/json" onchange="rbk(this)"></label></div>
+                <div id="rbr"></div><button class="b g" onclick="arm(this,wipe)">Apagar todos os dados</button>
+            </div>
+            <div class="card">
+                <h2>Histórico do Excel (opcional)</h2>
+                <p>Nada aqui é obrigatório. Para trazer seu histórico, salve a planilha como CSV com as colunas Data,
+                    Tipo (Entrada ou Saída), Categoria, Descrição, Valor e Situação (Pago ou Pendente). O arquivo é lido
+                    no seu navegador e nada é importado sem a sua confirmação.</p>
+                <div class="fm"><label>Arquivo CSV<input type="file" id="imf" accept=".csv,text/csv"
+                            onchange="readCsv(this)"></label><button class="b g dl" hidden onclick="xa()">Exportar todo
+                        o histórico</button></div>
+                <div id="imr"></div>
+            </div>
+            <div class="card">
+                <h2>Registro de atividades</h2>
+                <div id="lgs"></div>
+            </div>
+        </section>
+    </main>
+    <script src="main.js"></script>
+</body>
+
+</html>

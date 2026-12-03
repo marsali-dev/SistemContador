@@ -1,0 +1,264 @@
+        :root {
+            --bg: #F3F5F8;
+            --sf: #fff;
+            --ink: #12203A;
+            --mut: #566179;
+            --ln: #D9DFE8;
+            --on: #fff;
+            --pos: #0E7A4F;
+            --neg: #B3261E;
+            --fc: #2457D6;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #0F1624;
+                --sf: #172033;
+                --ink: #E8ECF4;
+                --mut: #9AA6BD;
+                --ln: #2A3550;
+                --on: #0F1624;
+                --pos: #4CC38A;
+                --neg: #FF8A80;
+                --fc: #8FB0FF;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme=dark] {
+            --bg: #0F1624;
+            --sf: #172033;
+            --ink: #E8ECF4;
+            --mut: #9AA6BD;
+            --ln: #2A3550;
+            --on: #0F1624;
+            --pos: #4CC38A;
+            --neg: #FF8A80;
+            --fc: #8FB0FF;
+            color-scheme: dark
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: inherit
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-variant-numeric: tabular-nums
+        }
+
+        header,
+        main,
+        nav {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 16px
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            align-items: end;
+            justify-content: space-between
+        }
+
+        h1 {
+            font-size: 22px;
+            margin: 0;
+            font-weight: 700
+        }
+
+        h2 {
+            font-size: 16px;
+            margin: 0 0 12px
+        }
+
+        nav {
+            display: flex;
+            gap: 4px;
+            padding-top: 0;
+            padding-bottom: 0;
+            border-bottom: 1px solid var(--ln);
+            overflow-x: auto
+        }
+
+        nav button {
+            background: none;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            color: var(--mut);
+            font: inherit;
+            font-weight: 600;
+            padding: 10px 14px;
+            min-height: 44px;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+        nav button[aria-current=page] {
+            color: var(--ink);
+            border-color: var(--ink)
+        }
+
+        .card {
+            background: var(--sf);
+            border: 1px solid var(--ln);
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 16px
+        }
+
+        label {
+            display: grid;
+            gap: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--mut)
+        }
+
+        input,
+        select {
+            font: inherit;
+            color: var(--ink);
+            background: var(--sf);
+            border: 1px solid var(--ln);
+            border-radius: 6px;
+            padding: 8px 10px;
+            min-height: 44px;
+            width: 100%
+        }
+
+        .fm {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            align-items: end
+        }
+
+        .b {
+            font: inherit;
+            font-weight: 600;
+            background: var(--ink);
+            color: var(--on);
+            border: 1px solid var(--ink);
+            border-radius: 6px;
+            padding: 8px 14px;
+            min-height: 44px;
+            cursor: pointer
+        }
+
+        .g {
+            background: none;
+            color: var(--ink);
+            border-color: var(--ln)
+        }
+
+        .x {
+            background: none;
+            border: 0;
+            color: var(--mut);
+            text-decoration: underline;
+            min-height: 44px;
+            padding: 0 8px;
+            cursor: pointer;
+            font: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--fc);
+            outline-offset: 2px
+        }
+
+        .sc {
+            overflow-x: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%
+        }
+
+        th,
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--ln);
+            text-align: right;
+            white-space: nowrap
+        }
+
+        th:first-child,
+        td:first-child,
+        .l {
+            text-align: left
+        }
+
+        th {
+            font-size: 13px;
+            color: var(--mut);
+            font-weight: 600
+        }
+
+        tfoot td {
+            font-weight: 700
+        }
+
+        small {
+            color: var(--mut)
+        }
+
+        .pos {
+            color: var(--pos)
+        }
+
+        .neg {
+            color: var(--neg)
+        }
+
+        .big {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0 0 8px
+        }
+
+        .bar {
+            height: 8px;
+            background: var(--ln);
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--ink)
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px
+        }
+
+        #st {
+            font-size: 13px;
+            color: var(--mut)
+        }
+
+        [hidden] {
+            display: none !important
+        }
